@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pool Route Valuation Tool</title>
+    <meta name="description" content="Estimate the fair market value of a pool service route based on key business metrics.">
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <header class="header">
+        <div class="header__inner">
+            <svg class="header__icon" viewBox="0 0 48 48" width="48" height="48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <circle cx="24" cy="24" r="22" stroke="currentColor" stroke-width="2.5" fill="none"/>
+                <path d="M10 28c3-4 6-4 9 0s6 4 9 0 6-4 9 0" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+                <path d="M10 22c3-4 6-4 9 0s6 4 9 0 6-4 9 0" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" fill="none" opacity="0.4"/>
+            </svg>
+            <h1>Pool Route Valuation Tool</h1>
+            <p class="header__subtitle">Estimate the fair market value of a pool service route by rating key business metrics</p>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="section revenue-section" id="revenue-section">
+            <h2>Monthly Service Revenue</h2>
+            <p class="section__description">Enter the total recurring monthly revenue from pool service accounts.</p>
+            <div class="input-group">
+                <span class="input-group__prefix">$</span>
+                <input type="text" id="monthly-revenue"
+                       inputmode="numeric"
+                       placeholder="e.g. 15,000"
+                       aria-label="Monthly service revenue in dollars"
+                       autocomplete="off">
+            </div>
+        </section>
+
+        <section class="section metrics-section" id="metrics-section">
+            <h2>Rate the Route</h2>
+            <p class="section__description">Rate each metric from 1 (worst) to 10 (best). Hover or tap the <strong>?</strong> on each card for guidance.</p>
+            <div class="metrics-grid" id="metrics-grid">
+                <!-- Metric cards rendered by app.js -->
+            </div>
+        </section>
+
+        <section class="section calculate-section">
+            <button id="calculate-btn" class="btn-primary" disabled>
+                Calculate Valuation
+            </button>
+            <p class="calculate-help" id="calculate-help">Enter revenue and rate all 12 metrics to continue</p>
+        </section>
+
+        <section class="section results-section hidden" id="results-section">
+            <h2>Valuation Estimate</h2>
+            <div class="results-content" id="results-content">
+                <!-- Populated by app.js -->
+            </div>
+            <p class="disclaimer">This tool provides rough estimates for informational purposes only. Actual valuations depend on many factors not captured here, including local market conditions, financial records, and legal considerations. Consult a business broker or accountant before making purchase decisions.</p>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <p>&copy; 2026 Pool Route Valuation Tool</p>
+    </footer>
+
+    <script src="js/valuation.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
